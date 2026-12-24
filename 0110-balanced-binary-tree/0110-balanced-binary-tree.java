@@ -14,19 +14,20 @@
  * }
  */
 class Solution {
-    private boolean result=true;
+    boolean valid=true;
     public boolean isBalanced(TreeNode root) {
-        validate(root);
-        return result;
+        is_bal(root);
+        return valid;
     }
-    public int validate(TreeNode root){
+    public int is_bal(TreeNode root){
         if(root==null){
             return 0;
         }
-        int l=validate(root.left);
-        int r=validate(root.right);
-        if(Math.abs(r-l)>1)
-            result=false;
-        return 1+Math.max(l,r);
+        int left=is_bal(root.left);
+        int right=is_bal(root.right);
+        if(Math.abs(left-right)>1){
+            valid=false;
+        }
+        return 1+Math.max(left,right);
     }
 }
